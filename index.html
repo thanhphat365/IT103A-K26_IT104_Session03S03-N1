@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng tập nhạc Nốt Trầm</title>
+  </head>
+  <body>
+    <header>
+      <p>Phòng tập nhạc Nốt Trầm</p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="#dat-lich">Đặt lịch tập</a></li>
+          <li><a href="#gio-mo-cua">Giờ mở cửa</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1 id="dat-lich">Đặt lịch tập</h1>
+      <p>Mỗi ca tập dài 2 giờ. Ban nhạc đến muộn quá 15 phút thì ca được nhường cho nhóm khác.</p>
+
+      <form action="/dat-lich-tap" method="post">
+        <p>
+          <label for="ho-ten">Họ tên người đặt</label>
+          <input type="text" id="ho-ten" name="ho_ten" required>
+        </p>
+
+        <p>
+          <label for="so-dien-thoai">Số điện thoại</label>
+          <input type="tel" id="so-dien-thoai" name="so_dien_thoai" pattern="0[0-9]{9}" required>
+        </p>
+
+        <p>
+          <label for="ngay-tap">Ngày tập</label>
+          <input type="date" id="ngay-tap" name="ngay_tap" required>
+        </p>
+
+        <p>
+          <label for="ca-tap">Ca tập</label>
+          <select id="ca-tap" name="ca_tap">
+            <!-- SỬA value và chữ hiển thị theo bảng trong đề -->
+            <option value="ca_1">Ca 1</option>
+            <option value="ca_2">Ca 2</option>
+            <option value="ca_3">Ca 3</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="so-nguoi">Số người</label>
+          <input type="number" id="so-nguoi" name="so_nguoi" min="1" max="6" value="1" required>
+        </p>
+
+        <p>
+          Cần mượn:
+          <!-- SỬA value và chữ nhãn theo bảng trong đề -->
+          <input type="checkbox" id="can-muon-1" name="can_muon" value="thiet_bi_1">
+          <label for="can-muon-1">Thiết bị 1</label>
+          <input type="checkbox" id="can-muon-2" name="can_muon" value="thiet_bi_2">
+          <label for="can-muon-2">Thiết bị 2</label>
+        </p>
+
+        <button type="submit">Gửi đặt lịch</button>
+        <button type="reset">Nhập lại</button>
+      </form>
+    </main>
+    <aside>
+      <h2>Nội quy phòng tập</h2>
+      <ul>
+        <li>Không mang đồ ăn vào phòng.</li>
+        <li>Tắt bộ khuếch đại trước khi rút dây.</li>
+        <li>Trả phòng đúng giờ cho nhóm sau.</li>
+      </ul>
+    </aside>
+    <footer>
+      <p id="gio-mo-cua">Phòng mở từ 8 giờ đến 21 giờ, trừ chiều Chủ nhật.</p>
+    </footer>
+  </body>
+</html>
